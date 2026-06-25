@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Feedback Report</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 24px; }
+      h1, h2, h3 { color: #333; }
+      .summary, .section { margin-bottom: 18px; }
+      .feedback-item { border-bottom: 1px solid #ccc; padding: 10px 0; }
+      .feedback-item:last-child { border-bottom: none; }
+      ul { margin: 0; padding-left: 20px; }
+    </style>
+  </head>
+  <body>
+    <h1>Feedback Report</h1>
+    <p>Range: {{ start_date }} to {{ end_date }}</p>
+    <div class="section">
+      <h2>Executive Summary</h2>
+      <p>{{ report_text }}</p>
+    </div>
+    <div class="section">
+      <h2>Common Issues</h2>
+      <ul>
+        {% for issue in issues %}
+          <li>{{ issue }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="section">
+      <h2>Improvement Suggestions</h2>
+      <ul>
+        {% for suggestion in suggestions %}
+          <li>{{ suggestion }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="section">
+      <h2>Feedback Entries</h2>
+      {% for item in feedback_items %}
+        <div class="feedback-item">
+          <h4>{{ item.category or 'General' }} - {{ item.sentiment or 'N/A' }}</h4>
+          <p><strong>Date:</strong> {{ item.created_at.strftime('%Y-%m-%d') }} | <strong>Rating:</strong> {{ item.rating }}</p>
+          <p>{{ item.text }}</p>
+          <p><em>{{ item.ai_summary }}</em></p>
+        </div>
+      {% endfor %}
+    </div>
+  </body>
+</html>

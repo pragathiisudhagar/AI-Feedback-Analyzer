@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Manage Feedback - AI Feedback Analyzer{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h2>All Feedback</h2>
+    <p class="text-muted">Filter submissions by sentiment and keyword.</p>
+  </div>
+  <a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+</div>
+
+<form class="row g-3 mb-4">
+  <div class="col-md-4">
+    <label for="sentiment" class="form-label">Sentiment</label>
+    <select class="form-select" id="sentiment" name="sentiment">
+      <option value="">All</option>
+      <option value="Positive" {% if sentiment == 'Positive' %}selected{% endif %}>Positive</option>
+      <option value="Neutral" {% if sentiment == 'Neutral' %}selected{% endif %}>Neutral</option>
+      <option value="Negative" {% if sentiment == 'Negative' %}selected{% endif %}>Negative</option>
+    </select>
+  </div>
+  <div class="col-md-5">
+    <label for="keyword" class="form-label">Keyword</label>
+    <input type="text" class="form-control" id="keyword" name="keyword" value="{{ keyword }}" placeholder="Search feedback text...">
+  </div>
+  <div class="col-md-3 align-self-end">
+    <button type="submit" class="btn btn-primary w-100">Filter</button>
+  </div>
+</form>
+
+<div class="table-responsive">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Customer</th>
+        <th>Category</th>
+        <th>Sentiment</th>
+        <th>Rating</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in feedback_list %}
+      <tr>
+        <td>{{ item.created_at.strftime('%Y-%m-%d') }}</td>
+        <td>{{ item.author.email }}</td>
+        <td>{{ item.category or 'General' }}</td>
+        <td>{{ item.sentiment or 'N/A' }}</td>
+        <td>{{ item.rating }}</td>
+        <td><a href="{{ url_for('admin.feedback_detail', feedback_id=item.id) }}" class="btn btn-sm btn-outline-secondary">Detail</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Generate Report - AI Feedback Analyzer{% endblock %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col-md-8">
+    <h2>Feedback Report</h2>
+    <p class="text-muted">Choose a date range and generate a summary report.</p>
+  </div>
+  <div class="col-md-4 text-end">
+    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+  </div>
+</div>
+
+<form method="post" class="row g-3 mb-4">
+  <div class="col-md-5">
+    <label for="start_date" class="form-label">Start Date</label>
+    <input type="date" class="form-control" id="start_date" name="start_date" value="{{ start_date }}" required>
+  </div>
+  <div class="col-md-5">
+    <label for="end_date" class="form-label">End Date</label>
+    <input type="date" class="form-control" id="end_date" name="end_date" value="{{ end_date }}" required>
+  </div>
+  <div class="col-md-2 align-self-end">
+    <button type="submit" class="btn btn-primary w-100">Generate</button>
+  </div>
+</form>
+
+{% if feedback_items %}
+  <div class="mb-4">
+    <h4>Report Results</h4>
+    <p><strong>Feedback count:</strong> {{ feedback_items|length }}</p>
+    <p><strong>Issues:</strong></p>
+    <ul>
+      {% for issue in issues %}
+        <li>{{ issue }}</li>
+      {% endfor %}
+    </ul>
+    <p><strong>Improvement Suggestions:</strong></p>
+    <ul>
+      {% for suggestion in suggestions %}
+        <li>{{ suggestion }}</li>
+      {% endfor %}
+    </ul>
+    <div class="card mb-4">
+      <div class="card-body">
+        <h5>Executive Summary</h5>
+        <p>{{ report_text }}</p>
+      </div>
+    </div>
+    <a href="{{ url_for('admin.download_report_pdf') }}?start_date={{ start_date }}&end_date={{ end_date }}" class="btn btn-outline-primary">Download PDF</a>
+  </div>
+{% endif %}
+{% endblock %}

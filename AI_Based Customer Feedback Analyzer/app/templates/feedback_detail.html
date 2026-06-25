@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Feedback Detail - AI Feedback Analyzer{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-10">
+    <h2>Feedback Detail</h2>
+    <div class="card mb-3">
+      <div class="card-body">
+        <p><strong>Customer:</strong> {{ feedback.author.email }}</p>
+        <p><strong>Date:</strong> {{ feedback.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+        <p><strong>Category:</strong> {{ feedback.category or 'General' }}</p>
+        <p><strong>Rating:</strong> {{ feedback.rating }}</p>
+        <p><strong>Sentiment:</strong> {{ feedback.sentiment or 'N/A' }}</p>
+        <p><strong>Confidence:</strong> {{ feedback.sentiment_confidence or 'N/A' }}</p>
+        <hr>
+        <h5>Original Feedback</h5>
+        <p>{{ feedback.text }}</p>
+        <h5>AI Summary</h5>
+        <p>{{ feedback.ai_summary or 'No summary available.' }}</p>
+      </div>
+    </div>
+    <a href="{{ url_for('admin.manage_feedback') }}" class="btn btn-secondary">Back to List</a>
+  </div>
+</div>
+{% endblock %}

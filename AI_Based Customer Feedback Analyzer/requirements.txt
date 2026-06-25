@@ -1,0 +1,14 @@
+Flask==3.0.0
+Flask-Login==0.6.3
+Flask-Migrate==4.0.4
+Flask-SQLAlchemy==3.0.5
+python-dotenv==1.0.0
+PyMySQL==1.1.0
+werkzeug==3.0.0
+cryptography==41.0.4
+openai==1.0.0
+APScheduler==3.11.1
+WeasyPrint==57.1
+bcrypt==4.0.1
+gunicorn==21.2.0
+

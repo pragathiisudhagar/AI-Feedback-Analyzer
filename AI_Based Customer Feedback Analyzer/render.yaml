@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: ai-feedback-analyzer
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && flask db upgrade
+    startCommand: gunicorn run:app
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: PYTHON_VERSION
+        value: 3.12
+      - key: DATABASE_URL
+        fromDatabase:
+          name: feedback_db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: AI_PROVIDER
+        value: openai
+      - key: OPENAI_API_KEY
+        sync: false
+
+databases:
+  - name: feedback_db
+    plan: free
